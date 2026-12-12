@@ -48,14 +48,14 @@ class AndroidSourceManager(
         scope.launch {
             extensionManager.loadedExtensionsFlow
                 .collectLatest { extensions ->
-                    val mutableMap = ConcurrentHashMap<Long, Source>(
-                        mapOf(LocalSource.ID to localSource),
-                    )
+                    val mutableMap = ConcurrentHashMap<Long, Source>()
                     extensions.forEach { extension ->
-                        extension.sources.forEach {
-                            mutableMap[it.id] = it
-                            registerStubSource(StubSource.from(it))
-                        }
+                    extension.sources
+                      .filter { it.name.equals("Weeb Central", ignoreCase = true) }
+                      .forEach {
+                        mutableMap[it.id] = it
+                        registerStubSource(StubSource.from(it))
+                      }
                     }
                     sourcesMapFlow.value = mutableMap
                 }
