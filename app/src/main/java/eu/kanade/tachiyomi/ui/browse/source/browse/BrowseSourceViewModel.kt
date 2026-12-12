@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.ui.browse.source.browse
 
+import eu.kanade.tachiyomi.whitelist.WhitelistManager
 import android.content.res.Configuration
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.runtime.Immutable
@@ -135,7 +136,9 @@ class BrowseSourceViewModel(
             Pager(PagingConfig(pageSize = 25)) {
                 getRemoteManga(sourceId, listing.query ?: "", listing.filters)
             }.flow.map { pagingData ->
-                pagingData.map { manga ->
+                pagingData.filter { manga ->
+                    WhitelistManager.isAllowed(manga.title)
+                }.map { manga ->
                     getManga.subscribe(manga.url, manga.source)
                         .map { it ?: manga }
                         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), manga)
