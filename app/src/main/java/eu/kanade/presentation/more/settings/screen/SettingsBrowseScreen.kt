@@ -5,6 +5,9 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.fragment.app.FragmentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import eu.kanade.tachiyomi.whitelist.WhitelistManager
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.tachiyomi.util.system.AuthenticatorUtil.authenticate
 import kotlinx.serialization.Serializable
@@ -25,13 +28,26 @@ data object SettingsBrowseScreen : SearchableSettings {
     @Composable
     override fun getPreferences(): List<Preference> {
         val context = LocalContext.current
-
+        val whitelistPicker = rememberLauncherForActivityResult(
+            ActivityResultContracts.OpenDocument(),
+        ) { uri ->
+            if (uri != null) {
+                WhitelistManager.selectFile(context, uri)
+            }
+                }
         val sourcePreferences = remember { context.appGraph.sourcePreferences }
 
         return listOf(
             Preference.PreferenceGroup(
                 title = stringResource(MR.strings.label_sources),
                 preferenceItems = listOf(
+                    Preference.PreferenceItem.TextPreference(
+                        title = "Import manga whitelist",
+                        subtitle = "Select your local whitelist.txt file",
+                        onClick = {
+                            whitelistPicker.launch(arrayOf("text/plain"))
+                        },
+                    ),
                     Preference.PreferenceItem.SwitchPreference(
                         preference = sourcePreferences.hideInLibraryItems,
                         title = stringResource(MR.strings.pref_hide_in_library_items),
