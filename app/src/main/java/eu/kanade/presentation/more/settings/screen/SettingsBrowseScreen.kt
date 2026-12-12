@@ -1,15 +1,15 @@
 package eu.kanade.presentation.more.settings.screen
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.fragment.app.FragmentActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import eu.kanade.tachiyomi.whitelist.WhitelistManager
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.tachiyomi.util.system.AuthenticatorUtil.authenticate
+import eu.kanade.tachiyomi.whitelist.WhitelistManager
 import kotlinx.serialization.Serializable
 import mihon.app.di.appGraph
 import mihon.domain.extension.model.ContentWarning
