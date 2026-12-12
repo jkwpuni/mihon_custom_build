@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import eu.kanade.domain.source.service.SourcePreferences
 import eu.kanade.tachiyomi.extension.ExtensionManager
 import eu.kanade.tachiyomi.source.Source
+import eu.kanade.tachiyomi.whitelist.WhitelistManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -168,9 +169,11 @@ abstract class SearchViewModel(
                         }
 
                         val titles = page.mangas
+                            .filter { WhitelistManager.isAllowed(it.title) }
                             .map { it.toDomainManga(source.id) }
                             .distinctBy { it.url }
                             .let { networkToLocalManga(it) }
+                            .filter { WhitelistManager.isAllowed(it.title) }
 
                         if (isActive) {
                             updateItem(source, SearchItemResult.Success(titles))
