@@ -25,6 +25,10 @@ object WhitelistManager {
         return normalize(title) in allowedTitles
     }
 
+    fun getAllowedTitles(): List<String> {
+        return allowedTitles.sorted()
+    }
+
     fun selectFile(context: Context, uri: Uri) {
         context.contentResolver.takePersistableUriPermission(
             uri,
