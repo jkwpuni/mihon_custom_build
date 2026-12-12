@@ -34,7 +34,7 @@ data object SettingsBrowseScreen : SearchableSettings {
             if (uri != null) {
                 WhitelistManager.selectFile(context, uri)
             }
-                }
+        }
         val sourcePreferences = remember { context.appGraph.sourcePreferences }
 
         return listOf(
