@@ -240,6 +240,7 @@ class BrowseSourceViewModel(
      * @param manga the manga to update.
      */
     fun changeMangaFavorite(manga: Manga) {
+        if (!manga.favorite && !WhitelistManager.isAllowed(manga.title)) return
         appScope.launch {
             val update = if (manga.favorite) {
                 manga.removeCovers(coverCache)
