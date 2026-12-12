@@ -19,7 +19,6 @@ import mihon.core.metro.AppCoroutineScope
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.domain.source.repository.StubSourceRepository
 import tachiyomi.domain.source.service.SourceManager
-import tachiyomi.source.local.LocalSource
 import java.util.concurrent.ConcurrentHashMap
 
 @Inject
@@ -29,7 +28,6 @@ class AndroidSourceManager(
     @AppCoroutineScope private val scope: CoroutineScope,
     private val extensionManager: ExtensionManager,
     private val sourceRepository: StubSourceRepository,
-    private val localSource: LocalSource,
     private val downloadManager: Lazy<DownloadManager>,
 ) : SourceManager {
 
@@ -50,13 +48,14 @@ class AndroidSourceManager(
                 .collectLatest { extensions ->
                     val mutableMap = ConcurrentHashMap<Long, Source>()
                     extensions.forEach { extension ->
-                    extension.sources
-                      .filter { it.name.equals("Weeb Central", ignoreCase = true) }
-                      .forEach {
-                        mutableMap[it.id] = it
-                        registerStubSource(StubSource.from(it))
-                      }
+                        extension.sources
+                            .filter { it.name.equals("Weeb Central", ignoreCase = true) }
+                            .forEach {
+                                mutableMap[it.id] = it
+                                registerStubSource(StubSource.from(it))
+                            }
                     }
+
                     sourcesMapFlow.value = mutableMap
                 }
         }
